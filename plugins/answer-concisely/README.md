@@ -2,7 +2,7 @@
 
 Shorter, clearer answers in plain sentences. Concise, not caveman.
 
-While the plugin is enabled, Claude Code uses its Answer Concisely output style, which adds this rule to every request:
+In Claude Code, run `/output-style` and pick **Answer Concisely**. The output style then adds this rule to every request:
 
 > Answer concisely. Answer only what was asked, including the cause and fix or next step it calls for: no unrequested background, side cases, examples or follow-up offers. Keep any warning or safer option the user needs, and give full detail when asked. Leave out anything you aren't sure is true.
 
@@ -12,8 +12,8 @@ The plugin also includes the answer-concisely skill, which applies the same rule
 
 ## What to know
 
-- The output style switches itself on while the plugin is enabled, and it replaces any output style you had selected. Claude Code's built-in coding instructions stay in place.
-- To go back to your usual replies, disable the plugin.
+- Nothing changes until you pick the output style. While it is selected, it replaces any other output style, and Claude Code's built-in coding instructions stay in place.
+- To go back to your usual replies, pick another style with `/output-style`.
 - The plugin is two Markdown files and an icon. It has no hooks or scripts, makes no network requests and collects no data.
 
 ## Results

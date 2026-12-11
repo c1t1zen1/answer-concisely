@@ -46,7 +46,7 @@ claude plugin marketplace add c1t1zen1/answer-concisely
 claude plugin install answer-concisely@answer-concisely
 ```
 
-The [`plugins/answer-concisely`](plugins/answer-concisely/) folder holds the version submitted to the Claude plugin directory, which doesn't accept hooks from unverified publishers. It carries the same rule as an output style that switches itself on, plus the skill, without the per-prompt reminder.
+The [`plugins/answer-concisely`](plugins/answer-concisely/) folder holds the version submitted to the Claude plugin directory, which doesn't accept hooks from unverified publishers. It carries the same rule as an output style you pick with `/output-style`, plus the skill, without the per-prompt reminder.
 
 **Other agents.** Add the rule to the file your agent reads on every request:
 

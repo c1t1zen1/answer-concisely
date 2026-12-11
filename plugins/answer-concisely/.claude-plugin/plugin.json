@@ -2,7 +2,7 @@
   "name": "answer-concisely",
   "displayName": "Answer Concisely",
   "version": "2.0.0",
-  "description": "Shorter, clearer answers in plain sentences, without caveman-speak. An output style that turns itself on, plus a skill. No hooks, scripts or network access.",
+  "description": "Shorter, clearer answers in plain sentences, without caveman-speak. An output style you switch on with /output-style, plus a skill. No hooks, scripts or network access.",
   "author": {
     "name": "c1t1zen"
   },
@@ -16,7 +16,7 @@
     "output-style"
   ],
   "outputStyles": "./output-styles/answer-concisely.md",
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/c1t1zen1/answer-concisely/blob/main/plugins/answer-concisely/README.md",
   "supportUrl": "https://github.com/c1t1zen1/answer-concisely/issues",
   "privacyPolicyUrl": "https://github.com/c1t1zen1/answer-concisely/blob/main/PRIVACY.md"

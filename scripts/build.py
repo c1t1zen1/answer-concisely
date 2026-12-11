@@ -8,8 +8,8 @@ Sources:
   src/instruction.txt  the session rule (what the benchmark tested as Answer Concisely v2.0)
   src/reminder.txt     the per-prompt reminder ("Answer concisely.")
 
-plugins/answer-concisely/ is the version for the Claude plugin directory, which accepts no hooks or
-scripts from unverified publishers: its output style and skill are generated here; its README.md and
+plugins/answer-concisely/ is the version for the Claude plugin directory, which accepts no hooks,
+scripts or force-for-plugin from unverified publishers: its output style and skill are generated here; its README.md and
 .claude-plugin/plugin.json are written by hand.
 """
 import json
@@ -47,10 +47,11 @@ FILES = {
         f"{INSTRUCTION}\n"
     ),
     "rules/AGENTS.md": f"## Answer concisely\n\n{INSTRUCTION}\n",
-    # Claude plugin directory version: no hooks or scripts, so an output style that turns itself on carries the rule.
+    # Claude plugin directory version: no hooks, scripts or force-for-plugin from unverified publishers,
+    # so the rule ships as an output style the user selects, plus the skill.
     "plugins/answer-concisely/output-styles/answer-concisely.md": (
         "---\nname: Answer Concisely\ndescription: Shorter, clearer answers in plain sentences\n"
-        f"keep-coding-instructions: true\nforce-for-plugin: true\n---\n\n{INSTRUCTION}\n"
+        f"keep-coding-instructions: true\n---\n\n{INSTRUCTION}\n"
     ),
     "plugins/answer-concisely/LICENSE": (ROOT / "LICENSE").read_text(),
     "rules/answer-concisely.mdc": f"---\ndescription: Answer concisely\nalwaysApply: true\n---\n\n{INSTRUCTION}\n",
@@ -58,7 +59,7 @@ FILES = {
 
 
 FILES["plugins/answer-concisely/skills/answer-concisely/SKILL.md"] = FILES["skills/answer-concisely/SKILL.md"]
-COPIES = {"plugins/answer-concisely/icon.png": "assets/icon.png"}
+COPIES = {"plugins/answer-concisely/.claude-plugin/icon.png": "assets/icon.png"}
 
 
 def openai_manifest():
