@@ -7,6 +7,10 @@ usage:
 Sources:
   src/instruction.txt  the session rule (what the benchmark tested as Answer Concisely v2.0)
   src/reminder.txt     the per-prompt reminder ("Answer concisely.")
+
+plugins/answer-concisely/ is the version for the Claude plugin directory, which accepts no hooks or
+scripts from unverified publishers: its output style and skill are generated here; its README.md and
+.claude-plugin/plugin.json are written by hand.
 """
 import json
 import sys
@@ -43,8 +47,18 @@ FILES = {
         f"{INSTRUCTION}\n"
     ),
     "rules/AGENTS.md": f"## Answer concisely\n\n{INSTRUCTION}\n",
+    # Claude plugin directory version: no hooks or scripts, so an output style that turns itself on carries the rule.
+    "plugins/answer-concisely/output-styles/answer-concisely.md": (
+        "---\nname: Answer Concisely\ndescription: Shorter, clearer answers in plain sentences\n"
+        f"keep-coding-instructions: true\nforce-for-plugin: true\n---\n\n{INSTRUCTION}\n"
+    ),
+    "plugins/answer-concisely/LICENSE": (ROOT / "LICENSE").read_text(),
     "rules/answer-concisely.mdc": f"---\ndescription: Answer concisely\nalwaysApply: true\n---\n\n{INSTRUCTION}\n",
 }
+
+
+FILES["plugins/answer-concisely/skills/answer-concisely/SKILL.md"] = FILES["skills/answer-concisely/SKILL.md"]
+COPIES = {"plugins/answer-concisely/icon.png": "assets/icon.png"}
 
 
 def openai_manifest():
@@ -80,6 +94,14 @@ def main():
         else:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(content)
+    for dst, src in COPIES.items():
+        p = ROOT / dst
+        if check:
+            if not p.exists() or p.read_bytes() != (ROOT / src).read_bytes():
+                stale.append(dst)
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes((ROOT / src).read_bytes())
     if check:
         if stale:
             print("out of date:", ", ".join(stale))
