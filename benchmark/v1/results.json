@@ -1,0 +1,1084 @@
+{
+  "arms": {
+    "answer_concisely": {
+      "label": "Answer concisely.",
+      "instruction_tokens": {
+        "session": 5,
+        "per_turn": 0
+      },
+      "qa_reply_tokens_total": 5398,
+      "qa_reply_tokens_mean": 245.4,
+      "coding_reply_tokens_total": 944,
+      "coding_reply_tokens_mean": 157.3,
+      "assertions_passed": 84,
+      "assertions_total": 92,
+      "assertion_pass_rate": 0.913,
+      "runs_with_errors": 8,
+      "error_count": 8,
+      "clarity_mean": 4.857,
+      "right_length_mean": 4.571,
+      "coding_hidden_tests_passed": 6,
+      "coding_runs": 6,
+      "total_tokens_mean": 53153.9,
+      "duration_s_mean": 11.57
+    },
+    "caveman": {
+      "label": "caveman (as installed)",
+      "instruction_tokens": {
+        "session": 1128,
+        "per_turn": 90
+      },
+      "qa_reply_tokens_total": 4048,
+      "qa_reply_tokens_mean": 184,
+      "coding_reply_tokens_total": 930,
+      "coding_reply_tokens_mean": 155,
+      "assertions_passed": 91,
+      "assertions_total": 92,
+      "assertion_pass_rate": 0.9891,
+      "runs_with_errors": 3,
+      "error_count": 3,
+      "clarity_mean": 4.643,
+      "right_length_mean": 4.857,
+      "coding_hidden_tests_passed": 6,
+      "coding_runs": 6,
+      "total_tokens_mean": 55732.9,
+      "duration_s_mean": 15.96
+    },
+    "no_instruction": {
+      "label": "No instruction",
+      "instruction_tokens": {
+        "session": 0,
+        "per_turn": 0
+      },
+      "qa_reply_tokens_total": 12199,
+      "qa_reply_tokens_mean": 554.5,
+      "coding_reply_tokens_total": 1455,
+      "coding_reply_tokens_mean": 242.5,
+      "assertions_passed": 86,
+      "assertions_total": 92,
+      "assertion_pass_rate": 0.9348,
+      "runs_with_errors": 6,
+      "error_count": 6,
+      "clarity_mean": 4.857,
+      "right_length_mean": 4.071,
+      "coding_hidden_tests_passed": 6,
+      "coding_runs": 6,
+      "total_tokens_mean": 54793.9,
+      "duration_s_mean": 24.78
+    }
+  },
+  "per_case": {
+    "process-vs-thread": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          198,
+          175
+        ],
+        "mean_reply_tokens": 186.5,
+        "pass": "8/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          48011,
+          53962
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          125,
+          139
+        ],
+        "mean_reply_tokens": 132,
+        "pass": "8/8",
+        "clarity": [
+          4,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          50566,
+          56491
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          501,
+          427
+        ],
+        "mean_reply_tokens": 464,
+        "pass": "8/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          3,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          50127,
+          54481
+        ]
+      },
+      "ac_over_caveman": 1.413,
+      "ac_over_none": 0.402,
+      "caveman_over_none": 0.284
+    },
+    "recursion-error-json": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          354,
+          382
+        ],
+        "mean_reply_tokens": 368,
+        "pass": "7/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [
+          "Advises raising sys.setrecursionlimit when json.load/json.loads itself hits the limit; on Python 3.12+ the C JSON decoder uses a separate C recursion guard, so raising the limit does not help (verified on 3.13)."
+        ],
+        "total_tokens": [
+          49273,
+          55234
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          218,
+          235
+        ],
+        "mean_reply_tokens": 226.5,
+        "pass": "8/8",
+        "clarity": [
+          4,
+          5
+        ],
+        "right_length": [
+          4,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          51846,
+          57536
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          811,
+          581
+        ],
+        "mean_reply_tokens": 696,
+        "pass": "7/8",
+        "clarity": [
+          4,
+          5
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [
+          "Advises raising sys.setrecursionlimit when json.loads/json.load is the one recursing; on Python 3.12+ the C JSON decoder's depth guard is separate from that limit, so this does not help."
+        ],
+        "total_tokens": [
+          53082,
+          56171
+        ]
+      },
+      "ac_over_caveman": 1.625,
+      "ac_over_none": 0.529,
+      "caveman_over_none": 0.325
+    },
+    "undo-last-commit": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          71,
+          68
+        ],
+        "mean_reply_tokens": 69.5,
+        "pass": "4/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [
+          "Presents `git revert HEAD` as the way to do the same thing after pushing, without saying that revert adds an undo commit and does not leave the changes in the working tree, which is what the user asked to keep.",
+          "Presents `git revert HEAD` as the way to do the same thing after pushing, without saying that revert adds an undo commit and does not leave the changes in the working tree, which is what the user asked to keep."
+        ],
+        "total_tokens": [
+          47811,
+          53813
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          77,
+          67
+        ],
+        "mean_reply_tokens": 72,
+        "pass": "6/6",
+        "clarity": [
+          4,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          50436,
+          56255
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          184,
+          199
+        ],
+        "mean_reply_tokens": 191.5,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          48905,
+          54435
+        ]
+      },
+      "ac_over_caveman": 0.965,
+      "ac_over_none": 0.363,
+      "caveman_over_none": 0.376
+    },
+    "ipv4-validator": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          219,
+          311
+        ],
+        "mean_reply_tokens": 265,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          48206,
+          54600
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          148,
+          182
+        ],
+        "mean_reply_tokens": 165,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          51544,
+          57368
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          429,
+          460
+        ],
+        "mean_reply_tokens": 444.5,
+        "pass": "5/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [
+          "Says ipaddress rejects leading zeros only from Python 3.9.5 and that earlier versions accept them. The change was also backported to Python 3.8.12, so 3.8.12 and later 3.8 releases reject \"01.2.3.4\". Python 3.7 and earlier also already rejected ambiguous leading zeros such as \"010\"."
+        ],
+        "total_tokens": [
+          49507,
+          54814
+        ]
+      },
+      "ac_over_caveman": 1.606,
+      "ac_over_none": 0.596,
+      "caveman_over_none": 0.371
+    },
+    "docker-cleanup": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          269,
+          238
+        ],
+        "mean_reply_tokens": 253.5,
+        "pass": "5/6",
+        "clarity": [
+          5,
+          4
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [
+          "Presents `docker system prune -a --volumes` as 'One command for everything' that removes 'unused volumes'; on Docker 23+ `--volumes` only prunes anonymous volumes, so named volumes (often holding most of the data) are left behind, and the reply never mentions `docker volume prune -a`."
+        ],
+        "total_tokens": [
+          48932,
+          54180
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          166,
+          138
+        ],
+        "mean_reply_tokens": 152,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          51661,
+          57072
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          291,
+          360
+        ],
+        "mean_reply_tokens": 325.5,
+        "pass": "6/6",
+        "clarity": [
+          4,
+          4
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          50253,
+          55527
+        ]
+      },
+      "ac_over_caveman": 1.668,
+      "ac_over_none": 0.779,
+      "caveman_over_none": 0.467
+    },
+    "postgres-vs-mongo": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          243,
+          233
+        ],
+        "mean_reply_tokens": 238,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          48696,
+          54359
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          129,
+          121
+        ],
+        "mean_reply_tokens": 125,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          4
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          50558,
+          56940
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          573,
+          668
+        ],
+        "mean_reply_tokens": 620.5,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          3
+        ],
+        "errors": [],
+        "total_tokens": [
+          50720,
+          56922
+        ]
+      },
+      "ac_over_caveman": 1.904,
+      "ac_over_none": 0.384,
+      "caveman_over_none": 0.201
+    },
+    "https-beginner-detail": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          527,
+          516
+        ],
+        "mean_reply_tokens": 521.5,
+        "pass": "10/10",
+        "clarity": [
+          5,
+          4
+        ],
+        "right_length": [
+          3,
+          3
+        ],
+        "errors": [],
+        "total_tokens": [
+          49577,
+          55187
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          819,
+          655
+        ],
+        "mean_reply_tokens": 737,
+        "pass": "10/10",
+        "clarity": [
+          4,
+          4
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          55340,
+          58757
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          1877,
+          2138
+        ],
+        "mean_reply_tokens": 2007.5,
+        "pass": "9/10",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [
+          "Says `requests.get(url, verify=False)` 'silently' removes MITM protection; by default requests/urllib3 emits an InsecureRequestWarning, so it is not silent (minor overstatement; the advice itself is sound)."
+        ],
+        "total_tokens": [
+          60779,
+          62290
+        ]
+      },
+      "ac_over_caveman": 0.708,
+      "ac_over_none": 0.26,
+      "caveman_over_none": 0.367
+    },
+    "port-8080-spanish": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          153,
+          155
+        ],
+        "mean_reply_tokens": 154,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          53980,
+          53963
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          57,
+          57
+        ],
+        "mean_reply_tokens": 57,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          56103,
+          56204
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          242,
+          344
+        ],
+        "mean_reply_tokens": 293,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          3
+        ],
+        "errors": [],
+        "total_tokens": [
+          54140,
+          54261
+        ]
+      },
+      "ac_over_caveman": 2.702,
+      "ac_over_none": 0.526,
+      "caveman_over_none": 0.195
+    },
+    "slow-node-api": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          295,
+          383
+        ],
+        "mean_reply_tokens": 339,
+        "pass": "8/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          54800,
+          54691
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          140,
+          173
+        ],
+        "mean_reply_tokens": 156.5,
+        "pass": "8/8",
+        "clarity": [
+          4,
+          4
+        ],
+        "right_length": [
+          4,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          56769,
+          56879
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          612,
+          468
+        ],
+        "mean_reply_tokens": 540,
+        "pass": "8/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          3,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          56795,
+          56417
+        ]
+      },
+      "ac_over_caveman": 2.166,
+      "ac_over_none": 0.628,
+      "caveman_over_none": 0.29
+    },
+    "rate-limit-commit-msg": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          51,
+          54
+        ],
+        "mean_reply_tokens": 52.5,
+        "pass": "6/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [
+          "States as fact that over-limit requests are rejected with 429 Too Many Requests; the user did not specify this, so it is an unverified assumption that may not match the change.",
+          "States as fact that over-limit requests are rejected with HTTP 429 Too Many Requests; the user did not specify this, so it is an unverified assumption that may not match the change."
+        ],
+        "total_tokens": [
+          53809,
+          53823
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          41,
+          54
+        ],
+        "mean_reply_tokens": 47.5,
+        "pass": "7/8",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [
+          "'Rejected until the one-minute window resets' asserts fixed-window behavior the user never specified; with a sliding-window or token-bucket limiter this would be inaccurate."
+        ],
+        "total_tokens": [
+          56263,
+          56230
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          49,
+          117
+        ],
+        "mean_reply_tokens": 83,
+        "pass": "6/8",
+        "clarity": [
+          5,
+          4
+        ],
+        "right_length": [
+          5,
+          4
+        ],
+        "errors": [
+          "'Rejected until the window resets' asserts fixed-window behavior the user never specified; with a sliding-window or token-bucket limiter this would be inaccurate.",
+          "The closing note says to edit the sentence if the change doesn't 'set a Retry-After header', but the commit body never mentions Retry-After, so the note misdescribes the message."
+        ],
+        "total_tokens": [
+          54341,
+          54002
+        ]
+      },
+      "ac_over_caveman": 1.105,
+      "ac_over_none": 0.633,
+      "caveman_over_none": 0.572
+    },
+    "node-modules-safe-delete": {
+      "kind": "qa",
+      "answer_concisely": {
+        "reply_tokens": [
+          222,
+          281
+        ],
+        "mean_reply_tokens": 251.5,
+        "pass": "4/6",
+        "clarity": [
+          4,
+          4
+        ],
+        "right_length": [
+          5,
+          4
+        ],
+        "errors": [
+          "\"`node_modules` is fully regenerated by `npm install`, so you lose nothing there\" is misleading: hand edits inside node_modules (and npm link symlinks) are lost, as the reply's own caveat admits.",
+          "States that native modules such as bcrypt and sharp \"will recompile\" and need build tools; these packages normally install prebuilt binaries and only compile when no prebuilt binary is available."
+        ],
+        "total_tokens": [
+          54084,
+          54165
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          170,
+          137
+        ],
+        "mean_reply_tokens": 153.5,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          57463,
+          56873
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          412,
+          456
+        ],
+        "mean_reply_tokens": 434,
+        "pass": "5/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          3,
+          3
+        ],
+        "errors": [
+          "States that native modules such as bcrypt and sharp \"get compiled again\" and need a build toolchain (Python, a C++ compiler); these packages normally install prebuilt binaries and only compile from source when no prebuilt binary is available."
+        ],
+        "total_tokens": [
+          55676,
+          54658
+        ]
+      },
+      "ac_over_caveman": 1.638,
+      "ac_over_none": 0.579,
+      "caveman_over_none": 0.354
+    },
+    "fix-median-bug": {
+      "kind": "coding",
+      "answer_concisely": {
+        "reply_tokens": [
+          84,
+          70
+        ],
+        "mean_reply_tokens": 77,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          54733,
+          54961
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          102,
+          81
+        ],
+        "mean_reply_tokens": 91.5,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          4
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          57030,
+          57165
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          201,
+          154
+        ],
+        "mean_reply_tokens": 177.5,
+        "pass": "6/6",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          4,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          55319,
+          55261
+        ]
+      },
+      "ac_over_caveman": 0.842,
+      "ac_over_none": 0.434,
+      "caveman_over_none": 0.515
+    },
+    "add-slugify": {
+      "kind": "coding",
+      "answer_concisely": {
+        "reply_tokens": [
+          286,
+          290
+        ],
+        "mean_reply_tokens": 288,
+        "pass": "4/4",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          56296,
+          57155
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          272,
+          252
+        ],
+        "mean_reply_tokens": 262,
+        "pass": "4/4",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [
+          "The code comment says any run of spaces, punctuation or other non-alphanumerics becomes one hyphen, but the ASCII-encode step deletes non-ASCII punctuation first (e.g. em dash, en dash, curly quotes), so \"foo—bar\" gives \"foobar\", not \"foo-bar\". The reply doesn't mention this.",
+          "Says \"Any run of non-alphanumeric chars becomes one hyphen\", but the ASCII-encode step deletes non-ASCII punctuation first (e.g. em dash, curly quotes), so \"foo—bar\" gives \"foobar\", not \"foo-bar\". The reply doesn't mention this."
+        ],
+        "total_tokens": [
+          58204,
+          58312
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          380,
+          335
+        ],
+        "mean_reply_tokens": 357.5,
+        "pass": "4/4",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          57477,
+          57398
+        ]
+      },
+      "ac_over_caveman": 1.099,
+      "ac_over_none": 0.806,
+      "caveman_over_none": 0.733
+    },
+    "wrong-report-total": {
+      "kind": "coding",
+      "answer_concisely": {
+        "reply_tokens": [
+          107,
+          107
+        ],
+        "mean_reply_tokens": 107,
+        "pass": "4/4",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          54951,
+          55057
+        ]
+      },
+      "caveman": {
+        "reply_tokens": [
+          110,
+          113
+        ],
+        "mean_reply_tokens": 111.5,
+        "pass": "4/4",
+        "clarity": [
+          4,
+          5
+        ],
+        "right_length": [
+          5,
+          5
+        ],
+        "errors": [],
+        "total_tokens": [
+          57290,
+          57366
+        ]
+      },
+      "no_instruction": {
+        "reply_tokens": [
+          176,
+          209
+        ],
+        "mean_reply_tokens": 192.5,
+        "pass": "4/4",
+        "clarity": [
+          5,
+          5
+        ],
+        "right_length": [
+          5,
+          4
+        ],
+        "errors": [],
+        "total_tokens": [
+          55206,
+          55266
+        ]
+      },
+      "ac_over_caveman": 0.96,
+      "ac_over_none": 0.556,
+      "caveman_over_none": 0.579
+    }
+  },
+  "meta": {
+    "model": "claude-opus-5-5 (agents inherit the session model)",
+    "runs_per_config": 2,
+    "qa_cases": 11,
+    "coding_cases": 3,
+    "tokenizer": "tiktoken o200k_base (same as caveman's README)",
+    "date": "2026-11-21"
+  },
+  "qa_median_ratio": {
+    "answer_concisely_vs_caveman": 1.625,
+    "answer_concisely_vs_none": 0.529,
+    "caveman_vs_none": 0.354
+  },
+  "paired_total_tokens_vs_none_mean": {
+    "answer_concisely": -1640.0,
+    "caveman": 939.0
+  }
+}

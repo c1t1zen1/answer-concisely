@@ -1,0 +1,15 @@
+{
+  "name": "answer-concisely",
+  "description": "Shorter, clearer answers in plain sentences, without caveman-speak.",
+  "owner": {
+    "name": "c1t1zen"
+  },
+  "plugins": [
+    {
+      "name": "answer-concisely",
+      "source": "./",
+      "description": "Shorter, clearer answers in plain sentences, without caveman-speak. Always on, no dependencies.",
+      "version": "2.0.0"
+    }
+  ]
+}

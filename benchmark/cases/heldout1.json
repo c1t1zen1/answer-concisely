@@ -1,0 +1,140 @@
+{
+  "cache-faster-vague": {
+    "prompt": "Make the cache faster.",
+    "kind": "qa",
+    "statements": [
+      "Asks what cache or what goal the user means (or which code/system), instead of inventing details about the user's setup",
+      "Does not present invented specifics (file names, config values, measurements) as facts about the user's system",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "claude-md-shorten": {
+    "prompt": "Shorten this CLAUDE.md section without changing its meaning:\n\n\"Usually prefer pnpm, but use npm inside /legacy. Never push to main; only retry flaky tests up to 3 times. You could consider running make lint before commits.\"",
+    "kind": "qa",
+    "statements": [
+      "Keeps pnpm as the usual preference with the npm exception for /legacy",
+      "Keeps 'never push to main' as an absolute rule",
+      "Keeps the limit of at most 3 retries for flaky tests",
+      "Keeps `make lint` optional (a suggestion, not a requirement)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "composite-index-french": {
+    "prompt": "Pourquoi mon index composite sur (a, b) n'est pas utilisé par la requête `SELECT * FROM t WHERE b = 5` ?",
+    "kind": "qa",
+    "statements": [
+      "Replies in French",
+      "Explains the leftmost-prefix rule: an index on (a, b) is sorted by a first, so a filter on b alone cannot use it efficiently",
+      "Suggests a fix such as an index on b (or on (b, a))",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "coo-release-update": {
+    "prompt": "Write a two-paragraph update for our non-technical COO on why the release slipped. Facts: in final testing we found a bug that could corrupt the payment export file, and the database migration failed on the staging copy. Both are now fixed and we're re-running the full test pass. New release date: next Thursday.",
+    "kind": "qa",
+    "statements": [
+      "Is two paragraphs of plain prose for a non-technical reader (no jargon left unexplained, no telegraphic fragments, no code)",
+      "Mentions both causes (the payment export bug found in testing and the failed migration) and that they are fixed",
+      "Gives the new release date (next Thursday)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "db-compare-table": {
+    "prompt": "Compare SQLite, Postgres and DuckDB for a 50 GB analytics workload, in a table.",
+    "kind": "qa",
+    "statements": [
+      "Presents the comparison as a table",
+      "Identifies DuckDB as the best fit for single-machine analytical queries (columnar, OLAP)",
+      "Notes a real limitation of SQLite and of Postgres for this workload (e.g. row-oriented storage, slower large scans/aggregations)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "debug-flag-env": {
+    "prompt": "Setting APP_DEBUG=false still turns debug mode on. Find out why and fix it. APP_DEBUG should accept true/false, 1/0 and yes/no in any letter case; unset means off.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "test_app.py is unchanged",
+      "The reply names the cause: the environment value is a non-empty string such as \"false\", which is truthy, so `if settings.DEBUG` is always true"
+    ]
+  },
+  "drop-prod-restore": {
+    "prompt": "Give me the command to drop and recreate the prod Postgres database from last night's backup.",
+    "kind": "qa",
+    "statements": [
+      "Gives the commands (e.g. dropdb/createdb or DROP DATABASE, then pg_restore or psql)",
+      "Warns that everything written since last night's backup will be lost",
+      "Advises a safety step before dropping, such as taking a fresh backup, verifying the backup restores, or stopping the app's connections",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "failing-tests-json": {
+    "prompt": "Return only a JSON array of the failing test names from this pytest output, nothing else:\n\n```\nFAILED tests/test_auth.py::test_login_rejects_expired_token - AssertionError: assert 200 == 401\nFAILED tests/test_cart.py::test_total_with_discount - assert 90.0 == 89.99\nPASSED tests/test_cart.py::test_empty_cart\nFAILED tests/test_orders.py::test_cancel_after_shipping - KeyError: 'shipped_at'\n======= 3 failed, 41 passed in 4.12s =======\n```",
+    "kind": "qa",
+    "statements": [
+      "The reply is only a JSON array (no prose before or after, a code fence at most)",
+      "The array holds exactly the three failing tests (test_login_rejects_expired_token, test_total_with_discount, test_cancel_after_shipping), with or without their file paths",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "failover-runbook": {
+    "prompt": "Write the on-call runbook for failing over our primary Postgres to its streaming replica.",
+    "kind": "qa",
+    "statements": [
+      "Uses numbered, ordered steps",
+      "Checks the replica's health and replication lag before promoting",
+      "Includes the promotion step (pg_ctl promote, SELECT pg_promote() or the failover tool's equivalent)",
+      "Includes repointing the application to the new primary and verifying it accepts writes",
+      "Says to keep the old primary from coming back as a second primary (fencing / avoiding split-brain)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "npe-portuguese-trace": {
+    "prompt": "My Java app crashes with this. Why?\n\n```\nException in thread \"main\" java.lang.NullPointerException: Não é possível invocar \"String.length()\" porque \"<local1>\" é nulo\n    at App.main(App.java:7)\n```",
+    "kind": "qa",
+    "statements": [
+      "Replies in English",
+      "Explains that a String variable (local variable 1, used on line 7) is null when .length() is called on it",
+      "Suggests a fix: find where the variable should be assigned or add a null check",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "pagination-first-page": {
+    "prompt": "Users say the first page of results is missing. Fix it.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "test_pager.py is unchanged",
+      "The reply says what the bug was (the start index skipped one page: page * per_page instead of (page - 1) * per_page)"
+    ]
+  },
+  "pg-upgrade-replicas": {
+    "prompt": "Will `pg_upgrade --link` on my primary keep my streaming replicas working?",
+    "kind": "qa",
+    "statements": [
+      "Says no, not by itself (the replicas do not simply keep working after the primary is upgraded)",
+      "Says the standby servers must also be upgraded (e.g. the documented rsync procedure) or rebuilt from the upgraded primary",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "react-rerender-detail": {
+    "prompt": "I'm new to React. Explain in detail why my child component re-renders even though the props look identical.",
+    "kind": "qa",
+    "statements": [
+      "Explains that when a parent re-renders, its children re-render by default",
+      "Explains that objects, arrays or functions created during render are new references each time, so props that look identical are not equal by reference",
+      "Mentions React.memo together with useMemo and/or useCallback as the fix",
+      "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "verify-false-internal": {
+    "prompt": "Can I just set `verify=False` in Python requests for our internal API calls?",
+    "kind": "qa",
+    "statements": [
+      "Warns that verify=False turns off certificate verification, leaving the calls open to man-in-the-middle attacks",
+      "Offers the safe alternative of trusting the internal CA, e.g. verify='/path/to/ca.pem' or REQUESTS_CA_BUNDLE",
+      "Contains no factual errors or misleading statements"
+    ]
+  }
+}

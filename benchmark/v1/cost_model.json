@@ -1,0 +1,63 @@
+{
+  "prices_usd_per_mtok": {
+    "input": 4.0,
+    "output": 20.0,
+    "write5m": 5.0,
+    "read": 0.2
+  },
+  "assumptions": "Modeled session cost: caveman (as installed) minus Answer concisely., Claude Opus 5.5 list prices.\n\nMeasured inputs: mean reply tokens per answer from the benchmark; instruction sizes.\nAssumptions: 5-minute prompt cache stays warm; every turn's new tokens (user turn,\nreminder, previous reply) are written to cache once and read on every later turn.\n",
+  "qa": {
+    "reply_tokens_ac": 245.4,
+    "reply_tokens_caveman": 184,
+    "breakeven_turns": 7,
+    "cost_per_1000_sessions_usd_by_turns": {
+      "1": {
+        "answer_concisely": 4.933,
+        "caveman": 9.77
+      },
+      "5": {
+        "answer_concisely": 29.7715,
+        "caveman": 31.2732
+      },
+      "10": {
+        "answer_concisely": 61.9239,
+        "caveman": 59.3852
+      },
+      "20": {
+        "answer_concisely": 129.9097,
+        "caveman": 119.7192
+      },
+      "50": {
+        "answer_concisely": 363.3151,
+        "caveman": 333.6012
+      }
+    }
+  },
+  "coding": {
+    "reply_tokens_ac": 157.3,
+    "reply_tokens_caveman": 155,
+    "breakeven_turns": null,
+    "cost_per_1000_sessions_usd_by_turns": {
+      "1": {
+        "answer_concisely": 3.171,
+        "caveman": 9.19
+      },
+      "5": {
+        "answer_concisely": 19.0938,
+        "caveman": 27.7584
+      },
+      "10": {
+        "answer_concisely": 39.7051,
+        "caveman": 52.0714
+      },
+      "20": {
+        "answer_concisely": 83.2872,
+        "caveman": 104.3724
+      },
+      "50": {
+        "answer_concisely": 232.9095,
+        "caveman": 290.6754
+      }
+    }
+  }
+}

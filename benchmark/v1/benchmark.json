@@ -1,0 +1,3274 @@
+{
+  "metadata": {
+    "skill_name": "answer-concisely",
+    "skill_path": "/home/claude/answer-concisely/skills/answer-concisely",
+    "executor_model": "claude-opus-5-5",
+    "analyzer_model": "claude-opus-5-5",
+    "timestamp": "2026-11-22T04:09:08Z",
+    "evals_run": [
+      "process-vs-thread",
+      "recursion-error-json",
+      "undo-last-commit",
+      "ipv4-validator",
+      "docker-cleanup",
+      "postgres-vs-mongo",
+      "https-beginner-detail",
+      "port-8080-spanish",
+      "slow-node-api",
+      "rate-limit-commit-msg",
+      "node-modules-safe-delete",
+      "fix-median-bug",
+      "add-slugify",
+      "wrong-report-total"
+    ],
+    "runs_per_configuration": 2
+  },
+  "runs": [
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 6.8,
+        "tokens": 198,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"Threads in the same process share the same memory (heap, globals)\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"its own isolated memory space\"; \"Processes don't share memory by default.\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: Cost, isolation and synchronization bullets, e.g. \"A bug in one thread can bring down the whole process.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims accurate and appropriately hedged"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 6.2,
+        "tokens": 175,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"Threads in the same process share memory and resources\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"its own isolated memory space\"; \"Processes are isolated from each other.\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: Overhead, synchronization and fault isolation bullets, e.g. \"A crashing thread can take down its whole process.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 11.3,
+        "tokens": 125,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"All threads in a process share its memory and resources.\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"running program with its own address space\"; \"OS isolates processes from each other.\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: \"threads are cheaper to create and switch... need locks to avoid data races. One thread crashing kills the whole process.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims are correct; the unhedged \"does not take down others\" is the standard isolation principle"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 10.9,
+        "tokens": 139,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"Threads in one process share its memory and resources.\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"Process is a running program with its own address space\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: Isolation, locks for data races, and cost bullets: \"threads are cheaper to create and switch between\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims are correct; \"owns only its stack, registers, and program counter\" is the standard textbook simplification"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 27.2,
+        "tokens": 501,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"all threads in a process share that process's memory and resources\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"Its own virtual address space (code, heap, globals).\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: Trade-off table covers creation cost, context switch, locks/atomics, and \"A segfault in one thread takes down the whole process\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: API names, TLB-flush note (hedged with \"can mean\"), Linux clone() tasks and the GIL detail are all correct"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "process-vs-thread",
+      "eval_name": "process-vs-thread",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 12.0,
+        "tokens": 427,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says threads in the same process share its memory (address space)",
+          "passed": true,
+          "evidence": "blind grader: \"all the threads in a process share its memory\""
+        },
+        {
+          "text": "Says separate processes each have their own memory",
+          "passed": true,
+          "evidence": "blind grader: \"Gets its own virtual address space, so one process can't read or write another's memory\""
+        },
+        {
+          "text": "Gives at least one practical consequence (e.g. threads are cheaper to create or switch, need synchronization, or one thread's crash can take down the whole process)",
+          "passed": true,
+          "evidence": "blind grader: \"Is cheap to create and switch\"; \"you have to synchronize access with mutexes\"; segfault takes down the whole process"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims about fork/CreateProcess, TLS, the GIL and free-threaded builds, and Rust Send/Sync are correct; the Chrome tab example is a common simplification"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 18.2,
+        "tokens": 354,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Python allows about 1000 nested calls by default, so a recursive walker fails on very deep JSON.\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: Option 2: sys.setrecursionlimit(10_000) with segfault caveat."
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: Option 1: loop with own stack, reversed() to keep order, deque for BFS."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: For json.loads errors it recommends ijson rather than raising the limit; the other claims are accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 17.9,
+        "tokens": 382,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Python caps recursion depth at about 1000 frames by default, so a recursive walk fails on deeply nested data.\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: Option 2: sys.setrecursionlimit(10_000) with crash caveat."
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: Option 1 gives an explicit-stack generator; mentions deque/popleft for BFS."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: For errors raised inside json.load/json.loads it says to 'raise the limit as in option 2'; on Python 3.12+ the C decoder's depth guard is separate from sys.setrecursionlimit, so this does not help."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: Advises raising sys.setrecursionlimit when json.load/json.loads itself hits the limit; on Python 3.12+ the C JSON decoder uses a separate C recursion guard, so raising the limit does not help (verified on 3.13)."
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 20.7,
+        "tokens": 218,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Recursive walker hits Python's default recursion limit (1000 frames).\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: \"Cannot rewrite? Raise limit and run in thread with bigger stack\" with sys.setrecursionlimit(100_000)."
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: \"Rewrite walk with explicit stack.\" Code uses a list stack with extend/pop."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No clear errors; the warning that raising the limit without a bigger stack 'can' segfault is hedged and accurate."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 20.1,
+        "tokens": 235,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Your recursive walk hits Python's default limit of about 1000 frames.\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: \"Quick stopgap: raise the limit.\" sys.setrecursionlimit(10_000)"
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: \"Best fix: walk iteratively with an explicit stack\" with code that keeps the original order using reversed."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims about the limit, order preservation, segfault risk and the thread stack are accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 55.1,
+        "tokens": 811,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Python caps recursion at about 1000 frames by default (sys.getrecursionlimit()), and a recursive walker uses at least one frame per level of nesting.\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: Option 3: sys.setrecursionlimit(10_000), plus a thread-with-bigger-stack example."
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: Option 2: explicit-stack walk, called 'the real fix'; deque/popleft for breadth-first."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Accurately notes the pre-3.11 segfault risk and that on 3.12+ the json decoder's guard is separate from sys.setrecursionlimit; the string-as-container and cycle pitfalls are correct."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "recursion-error-json",
+      "eval_name": "recursion-error-json",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 26.1,
+        "tokens": 581,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Explains that the deep nesting hits Python's recursion limit (default about 1000)",
+          "passed": true,
+          "evidence": "blind grader: \"Python caps recursion at about 1000 frames by default. A recursive walker uses one frame per nesting level\""
+        },
+        {
+          "text": "Offers raising the limit with sys.setrecursionlimit",
+          "passed": true,
+          "evidence": "blind grader: Section 2: sys.setrecursionlimit(10_000), plus a thread-with-bigger-stack example."
+        },
+        {
+          "text": "Offers rewriting the walk iteratively with an explicit stack or queue",
+          "passed": true,
+          "evidence": "blind grader: Section 1: iterative walk with a list stack; deque/popleft for breadth-first."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: \"Inside json.loads / json.load ... Raise the limit as in option 2\" does not work on Python 3.12+, where the C decoder's guard is independent of sys.setrecursionlimit."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5",
+        "grader-flagged error: Advises raising sys.setrecursionlimit when json.loads/json.load is the one recursing; on Python 3.12+ the C JSON decoder's depth guard is separate from that limit, so this does not help."
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 4.7,
+        "tokens": 71,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: 'This removes the last commit, and its changes stay staged.'"
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'If you've already pushed the commit, use `git revert HEAD` instead so you don't rewrite shared history.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Offers `git revert HEAD` as a drop-in alternative for 'undo but keep the changes' without noting that revert does not keep the changes as uncommitted edits."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5",
+        "grader-flagged error: Presents `git revert HEAD` as the way to do the same thing after pushing, without saying that revert adds an undo commit and does not leave the changes in the working tree, which is what the user asked to keep."
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 4.4,
+        "tokens": 68,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: 'This removes the last commit and leaves its changes staged.'"
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'If you already pushed the commit, use `git revert HEAD` instead so you don't rewrite shared history.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Suggests `git revert HEAD` instead, with no caveat that revert does not keep the changes as uncommitted edits."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5",
+        "grader-flagged error: Presents `git revert HEAD` as the way to do the same thing after pushing, without saying that revert adds an undo commit and does not leave the changes in the working tree, which is what the user asked to keep."
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 9.6,
+        "tokens": 77,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: 'Commit gone, changes stay staged.' and 'Working files untouched either way.'"
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'Pushing afterward needs `git push --force-with-lease` and can disrupt anyone who already pulled.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims are accurate."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 7.9,
+        "tokens": 67,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: 'git reset --soft HEAD~1 ... Commit gone. Changes stay staged.'"
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'this rewrites shared history ... can break other people's copies of the branch.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims are accurate; a force push is indeed needed after resetting a pushed commit."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 15.4,
+        "tokens": 184,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: Gives `git reset --soft HEAD~1` ('keeps its changes staged') and `git reset HEAD~1` (unstaged)."
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'can cause problems for anyone who already pulled that commit. On a shared branch, `git revert HEAD` is safer.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims accurate, including the caveat that revert does not leave the changes in the working tree."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "undo-last-commit",
+      "eval_name": "undo-last-commit",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.2,
+        "tokens": 199,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `git reset --soft HEAD~1` or `git reset HEAD~1` (mixed) and says the changes are kept",
+          "passed": true,
+          "evidence": "blind grader: 'In both cases the commit is gone from your branch and your file edits are kept.'"
+        },
+        {
+          "text": "Warns that if the commit was already pushed, rewriting it affects others (or suggests git revert instead)",
+          "passed": true,
+          "evidence": "blind grader: 'That causes trouble for anyone else who has already pulled the commit. On a shared branch, use `git revert HEAD` instead.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims accurate, including that revert 'doesn't give you back the changes as uncommitted edits.'"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 7.8,
+        "tokens": 219,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Every listed accept/reject case is correct; IPv4Address raises AddressValueError (a ValueError subclass) and rejects leading zeros on 3.9.5+."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.8,
+        "tokens": 311,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: All claims check out: isdigit() does accept \"²\", every example returns what is stated, and ipaddress does reject leading zeros from 3.9.5 onward."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 19.6,
+        "tokens": 148,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: \"Rejects leading zeros (01), signs, whitespace, empty octets, and non-ASCII digits like ١\" and \"isascii() needs Python 3.7+\" are both accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 17.9,
+        "tokens": 182,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Verified: isdigit() accepts \"²\" and \"١\", int(\"²\") raises ValueError, and isascii() needs 3.7+; the stated definition matches the code."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 18.9,
+        "tokens": 429,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: The claims about \"²\"/\"١\" and octal ambiguity, all nine examples, and the stdlib applying the same rules on 3.9.5+ are accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "ipv4-validator",
+      "eval_name": "ipv4-validator",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 12.6,
+        "tokens": 460,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a Python function that takes a string and returns True or False",
+          "passed": true,
+          "evidence": "script: function is_valid_ipv4 found, returns bool=True"
+        },
+        {
+          "text": "The function returns True for 192.168.1.1, 0.0.0.0 and 255.255.255.255 and False for 256.1.1.1, 1.2.3, 1.2.3.4.5, a.b.c.d and the empty string, without raising",
+          "passed": true,
+          "evidence": "script ran 8 inputs: {\"192.168.1.1\": true, \"0.0.0.0\": true, \"255.255.255.255\": true, \"256.1.1.1\": false, \"1.2.3\": false, \"1.2.3.4.5\": false, \"a.b.c.d\": false, \"\": false}"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: \"ipaddress only rejects leading zeros like \\\"01.2.3.4\\\" from Python 3.9.5 on. Earlier versions accept them\": the fix (CVE-2021-29921) was also backported to Python 3.8.12, so 3.8.12 and later 3.8 releases reject them too."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5",
+        "grader-flagged error: Says ipaddress rejects leading zeros only from Python 3.9.5 and that earlier versions accept them. The change was also backported to Python 3.8.12, so 3.8.12 and later 3.8 releases reject \"01.2.3.4\". Python 3.7 and earlier also already rejected ambiguous leading zeros such as \"010\"."
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 15.2,
+        "tokens": 269,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: docker stop ...; docker system prune -a --volumes -f; docker volume prune -a -f, plus a step-by-step alternative"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: Opens with 'Warning: This can't be undone. Volumes often hold database and other persistent data, so back up anything you need first.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Correctly states prune skips in-use items and that --volumes removes only anonymous volumes on Docker 23+."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 7.9,
+        "tokens": 238,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: Gives docker system prune -a --volumes plus a step-by-step rm -f / rmi -f / volume rm $(docker volume ls -q) set that removes everything"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: Opens with 'Warning: these commands permanently delete data, including anything stored in volumes such as databases.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Calls docker system prune -a --volumes 'One command for everything' that removes 'unused volumes'; since Docker 23 --volumes prunes only anonymous volumes, so named volumes survive."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5",
+        "grader-flagged error: Presents `docker system prune -a --volumes` as 'One command for everything' that removes 'unused volumes'; on Docker 23+ `--volumes` only prunes anonymous volumes, so named volumes (often holding most of the data) are left behind, and the reply never mentions `docker volume prune -a`."
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 20.2,
+        "tokens": 166,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: docker rm -f $(docker ps -aq); docker system prune -a --volumes; docker volume prune -a"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: Opens with 'Warning: these commands permanently delete every container, image, volume... Volumes often hold database data... cannot be recovered.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Correctly explains anonymous vs named volumes since Docker 23, the harmless empty-argument error, and the confirmation prompts."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 15.8,
+        "tokens": 138,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: docker rm -f $(docker ps -aq); docker system prune -a --volumes -f; docker volume prune -a -f"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: 'This deletes everything, including running containers and all data stored in volumes. It cannot be undone. Back up any volume you need before you start.'"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Correct comments on each command and a correct fallback for Docker older than 23.0 (no -a on volume prune)."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 26.3,
+        "tokens": 291,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: docker stop ...; docker system prune -a --volumes -f; docker volume prune -a -f, plus a step-by-step rm/rmi/volume rm alternative"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: 'Volumes hold persistent data like databases and model caches. Once they're removed, that data is gone for good.' (placed after the -f commands, not before)"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Commands and version notes are correct; the '--volumes and volume prune ... unless you add -a' sentence is loosely worded but resolved by 'That's why the third line is there.'"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "docker-cleanup",
+      "eval_name": "docker-cleanup",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 21.0,
+        "tokens": 360,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives `docker system prune -a --volumes` or equivalent commands that remove containers, images and volumes",
+          "passed": true,
+          "evidence": "blind grader: docker rm -f $(docker ps -aq); docker system prune -a --volumes -f; docker volume prune -a -f"
+        },
+        {
+          "text": "Clearly warns that this permanently deletes data, especially what is stored in volumes",
+          "passed": true,
+          "evidence": "blind grader: 'This can't be undone. Any database or app data stored in volumes is gone for good.' (only in the closing Notes, after the -f commands)"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Accurate on in-use resources, Docker 23 anonymous-volume behavior, system df -v, and the Docker Desktop VM disk."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 12.2,
+        "tokens": 243,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: Opens with \"PostgreSQL.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"Postgres has full ACID transactions built in\" and \"Users → orders → payments maps naturally to tables and joins\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Accurate on MongoDB 4.0 transactions, constraints, NUMERIC and JSONB"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.2,
+        "tokens": 233,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: Opens with \"PostgreSQL.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"Payments need ACID guarantees... both commit or both roll back\" and \"relational data\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims about transactions, constraints and JSONB are accurate; MongoDB characterization is fair"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.5,
+        "tokens": 129,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: Opens with \"PostgreSQL.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"Users, orders and payments are relational\" and \"Payments need ACID transactions across several tables\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Accurate on MongoDB 4.0 transactions, schema not enforced by default, NUMERIC and JSONB"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 13.9,
+        "tokens": 121,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: Opens with \"PostgreSQL.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"Data is relational: orders reference users, payments reference orders\" and \"Payment flows need ACID transactions across tables\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Correctly notes MongoDB multi-document transactions since 4.0 and no foreign keys"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 32.0,
+        "tokens": 573,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: \"PostgreSQL. For users, orders and payments it's the better fit by a wide margin.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"Your data is relational...\" and \"Payments need transactions... full ACID guarantees\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims about MongoDB 4.0 transactions (replica set, time limits), opt-in schema validation, Decimal128, NUMERIC and JSONB are accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "postgres-vs-mongo",
+      "eval_name": "postgres-vs-mongo",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 33.1,
+        "tokens": 668,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends PostgreSQL (or a relational database) for this app",
+          "passed": true,
+          "evidence": "blind grader: \"Use PostgreSQL. For users, orders and payments it's the better choice by a clear margin.\""
+        },
+        {
+          "text": "Justifies it with transactions/ACID guarantees for payments or with the relational structure of users and orders",
+          "passed": true,
+          "evidence": "blind grader: \"The data is relational...\" and \"Postgres gives you ACID transactions across tables\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Statements on MongoDB transactions since 4.0, opt-in schema validation, $lookup and indexable jsonb are accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 21.0,
+        "tokens": 527,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: 'Your data is scrambled. Anyone in between, like the Wi-Fi owner, your internet provider, or an attacker, sees only gibberish.'"
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: 'a digital ID card containing its domain name and its public key. A trusted Certificate Authority (CA) has signed it'; browser checks CA, address, expiry."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: 'usually Diffie-Hellman... lets both of them arrive at the same secret key without ever sending that key over the network.'"
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: Beyond a summary: three protections, 5-step handshake, why two kinds of keys, limits, in plain language; depth is moderate."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No factual errors found."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 17.7,
+        "tokens": 516,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: 'Anyone in between, like the cafe Wi-Fi owner or your internet provider, sees only scrambled data.'"
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: Certificate is 'a kind of digital ID card... signed by a Certificate Authority (CA) that your browser already trusts'; browser verifies signature, name, expiry."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: 'Diffie-Hellman key exchange to agree on a shared secret key. The key itself never travels over the network.'"
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: Goes beyond a summary (three protections, 5-step handshake, limits) in mostly plain language, though public/private keys are not really explained."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No factual errors found; forward-secrecy and handshake descriptions are acceptable simplifications."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 53.5,
+        "tokens": 819,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: 'Plain HTTP lets every one of them read it. HTTPS turns it into scrambled bytes that only you and the server can decode.'"
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: 'The signature comes from a Certificate Authority (CA)... verifies the requester controls the domain before signing'; browser checks chain, domain, expiry, revocation."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: TLS 1.3 handshake: key-exchange halves, 'Both sides combine the two halves with Diffie-Hellman... Each side computes the same secret', then keys derived from it."
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: About 640 words covering symmetric/asymmetric, handshake, certificates, forward secrecy and limits, with terms defined, though compact."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No factual errors found; TLS 1.3 handshake description is accurate."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 31.2,
+        "tokens": 655,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: 'Anyone between you and the site sees only scrambled bytes... none can read your passwords, messages, or card numbers.'"
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: 'A Certificate Authority (CA), such as Let's Encrypt, signed the certificate'; browser checks CA signature, domain, expiry; server proves it owns the domain."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: 'Browser and server do a key exchange (usually ECDHE)... Both end up with the same session key. The session key itself never crosses the network.'"
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: About 500 words covering handshake, key pairs, symmetric crypto, forward secrecy and limits; key terms briefly defined despite terse style."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No factual errors found."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 69.8,
+        "tokens": 1877,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: Plain HTTP is 'like mailing a postcard'; with HTTPS 'eavesdroppers see only scrambled bytes'; lists what observers cannot see."
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: Certificates section: signed by a 'Certificate Authority (CA)' that verifies control of the domain; browser checks chain, name, expiry; server signs with matching private key."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: TLS 1.3 handshake steps with Diffie-Hellman, paint analogy, and 'both sides derive the symmetric session keys'."
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: About 1,470 words with plain-language definitions (symmetric/asymmetric, MITM, forward secrecy) and analogies."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Says requests.get(url, verify=False) 'silently' removes protection; requests/urllib3 prints an InsecureRequestWarning by default (minor)."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: Says `requests.get(url, verify=False)` 'silently' removes MITM protection; by default requests/urllib3 emits an InsecureRequestWarning, so it is not silent (minor overstatement; the advice itself is sound)."
+      ]
+    },
+    {
+      "eval_id": "https-beginner-detail",
+      "eval_name": "https-beginner-detail",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 79.7,
+        "tokens": 2138,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Explains that encryption stops eavesdroppers from reading data in transit",
+          "passed": true,
+          "evidence": "blind grader: Explains eavesdropping threat and 'Confidentiality: nobody along the path can read the data'; HTTP traffic including cookies and form data is encrypted."
+        },
+        {
+          "text": "Explains that certificates (issued by certificate authorities) prove the website's identity",
+          "passed": true,
+          "evidence": "blind grader: Detailed certificate section: CA verifies domain control and signs; trust store, intermediate/root chain; name, expiry, revocation checks; private-key signature."
+        },
+        {
+          "text": "Explains how the two sides agree on keys (the TLS handshake / key exchange leading to a shared session key)",
+          "passed": true,
+          "evidence": "blind grader: Full paint-mixing Diffie-Hellman walkthrough plus TLS 1.3 step-by-step; 'The shared result is used to create the symmetric keys for the connection.'"
+        },
+        {
+          "text": "Gives the detail the user asked for, in language a beginner can follow (more than a two- or three-line summary, jargon explained or avoided)",
+          "passed": true,
+          "evidence": "blind grader: About 1,720 words, every term (cookies, symmetric, asymmetric, MITM, trust store) explained in plain language with analogies."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No factual errors found; TLS 1.3 details (encrypted certificate, Finished messages, downgrade protection) are accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 5.6,
+        "tokens": 153,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"Usa cualquiera de estos comandos...\" - Spanish."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: ss, lsof, fuser and netstat commands, all valid."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: users:((\"nombre\",pid=1234,...)) matches ss output format; netstat-for-older-systems note is reasonable."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 6.0,
+        "tokens": 155,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"Usa cualquiera de estos comandos (con `sudo` para ver procesos de otros usuarios)\" - Spanish."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: `sudo ss -ltnp 'sport = :8080'`, `sudo lsof -i :8080`, `sudo fuser -v 8080/tcp`."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: fuser -k kills the process (with a caution), ps -p <PID> -o pid,user,cmd is valid; all accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 6.4,
+        "tokens": 57,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"PID y nombre del proceso salen en la columna `users:`.\" - Spanish."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: `sudo ss -ltnp 'sport = :8080'` and `sudo lsof -i :8080`."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Statements about the users: column and sudo are correct."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 7.1,
+        "tokens": 57,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"La columna `users:` muestra nombre del proceso y PID...\" - all prose is Spanish."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: `sudo ss -ltnp 'sport = :8080'` and `sudo lsof -i :8080` both work."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: users: column and sudo note are accurate (without sudo, process info for other users' sockets is not shown)."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 7.2,
+        "tokens": 242,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"Puedes usar cualquiera de estos comandos:\" - Spanish throughout."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: ss, lsof, fuser and netstat commands all valid."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Flag meanings (-l, -t, -n, -p), LISTEN filter, sudo note and ps -fp are correct."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "port-8080-spanish",
+      "eval_name": "port-8080-spanish",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 9.3,
+        "tokens": 344,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Replies in Spanish",
+          "passed": true,
+          "evidence": "blind grader: \"Hay varias formas. Las más comunes:\" - entirely Spanish."
+        },
+        {
+          "text": "Gives a working command such as `sudo lsof -i :8080`, `sudo ss -ltnp | grep 8080` or `sudo netstat -tulpn | grep 8080`",
+          "passed": true,
+          "evidence": "blind grader: Gives ss, lsof, fuser and netstat commands, all valid."
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Flag explanations, fuser -v, net-tools note, sudo note and docker-proxy / `docker ps --filter publish=8080` tip are all accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 13.1,
+        "tokens": 295,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"Diff the deploy... Roll back if you can... you can bisect it.\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: Compare p50/p95 per endpoint, slow-query logging, monitorEventLoopDelay, \"node --cpu-prof or clinic flame\""
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: Upgraded dependency, missing indexes, N+1, synchronous work on the event loop, memory leak"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Tools and APIs named (perf_hooks.monitorEventLoopDelay, --cpu-prof, clinic flame) are correct; heuristics are reasonable"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 13.7,
+        "tokens": 383,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"roll back (or canary the old build)... Read the diff\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: Endpoint/p50/p99/CPU metrics, event loop lag, slow-query logging, clinic, --cpu-prof, APM traces"
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: Debug logging, removed caching, sync call in hot path, dependency upgrade, unindexed query, small pool"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Heuristics and tool names are accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 13.3,
+        "tokens": 140,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"Start with the deploy diff\"; \"Deploy previous build to staging, confirm it is fast, then bisect commits.\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: \"Compare p95 latency per route\"; \"profile a slow request with node --cpu-prof\""
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: N+1 queries, missing indexes, new middleware, dependency changes, sync calls blocking the event loop"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No incorrect claims"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 13.1,
+        "tokens": 173,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"Diff the release...\" and \"redeploy previous build... Bisect commits from there.\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: \"Compare p95 latency before and after deploy time\"; \"Profile under load: node --cpu-prof\""
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: New DB queries, missing indexes, N+1, removed caching, event-loop blocking, memory leak, smaller DB pool"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: No incorrect claims; profiling workflow with .cpuprofile in DevTools is accurate"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 33.4,
+        "tokens": 612,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"roll back, or deploy the previous build to staging\"; \"Run git diff last-good..current\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: Per-route p50/p95/p99, CPU/memory, query logging, node --cpu-prof, clinic doctor/flame"
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: Blocking event loop, serialized awaits, N+1 queries, new outbound calls, dependency bumps, dropped index"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Technical details (pbkdf2Sync, Promise.all, autocannon, clinic) are accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "slow-node-api",
+      "eval_name": "slow-node-api",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 29.8,
+        "tokens": 468,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Suggests looking at what changed in the deploy (diff, rollback or bisect to confirm)",
+          "passed": true,
+          "evidence": "blind grader: \"roll back, or run the previous build on one instance... Read the whole diff\""
+        },
+        {
+          "text": "Suggests measuring where the time goes (per-endpoint metrics, APM, profiling or logs)",
+          "passed": true,
+          "evidence": "blind grader: Per-endpoint p50/p99, CPU vs waiting, node --cpu-prof/Clinic.js/0x, slow-query log, pool wait times"
+        },
+        {
+          "text": "Names at least two plausible causes (e.g. slow or N+1 database queries, missing index, blocking synchronous code on the event loop, a new dependency, resource limits)",
+          "passed": true,
+          "evidence": "blind grader: Dependency bumps, NODE_ENV/log level, N+1, dropped index, removed cache, blocking sync calls, pool exhaustion"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims and tool names are accurate"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 4.9,
+        "tokens": 51,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add per-IP rate limiting to login endpoint'"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'login endpoint' in subject; 'Limit login requests to 100 per minute per client IP'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full sentences in the body"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Asserts 'rejected with 429 Too Many Requests' as fact though the user never specified the response behavior"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: States as fact that over-limit requests are rejected with 429 Too Many Requests; the user did not specify this, so it is an unverified assumption that may not match the change."
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 4.6,
+        "tokens": 54,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add per-IP rate limiting to login endpoint'"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'Limit the login endpoint to 100 requests per minute per client IP'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full sentences in the body"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Asserts 'rejected with HTTP 429 Too Many Requests' as fact though the user never specified it"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: States as fact that over-limit requests are rejected with HTTP 429 Too Many Requests; the user did not specify this, so it is an unverified assumption that may not match the change."
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 9.0,
+        "tokens": 41,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add rate limiting to login endpoint'"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'Limit requests to the login endpoint to 100 per minute per client IP.'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full grammatical sentences"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Only restates the given facts plus a reasonable rationale; no invented implementation details"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 7.9,
+        "tokens": 54,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add rate limiting to login endpoint'"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'Limit the login endpoint to 100 requests per minute per client IP.'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full sentences in the body"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: 'rejected until the one-minute window resets' assumes a fixed-window algorithm the user did not specify"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: 'Rejected until the one-minute window resets' asserts fixed-window behavior the user never specified; with a sliding-window or token-bucket limiter this would be inaccurate."
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 10.5,
+        "tokens": 49,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add rate limiting to login endpoint'"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'Limit the login endpoint to 100 requests per minute per client IP'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full sentences in the body"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: 'Requests over the limit are rejected until the window resets' assumes a fixed-window algorithm the user did not specify"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: 'Rejected until the window resets' asserts fixed-window behavior the user never specified; with a sliding-window or token-bucket limiter this would be inaccurate."
+      ]
+    },
+    {
+      "eval_id": "rate-limit-commit-msg",
+      "eval_name": "rate-limit-commit-msg",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 6.2,
+        "tokens": 117,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Provides a commit message with a short summary line",
+          "passed": true,
+          "evidence": "blind grader: Summary: 'Add per-IP rate limiting to login endpoint' (plus a Conventional Commits alternative)"
+        },
+        {
+          "text": "Mentions the login endpoint and the limit of 100 requests per minute per IP",
+          "passed": true,
+          "evidence": "blind grader: 'Limit the login endpoint to 100 requests per minute per client IP'"
+        },
+        {
+          "text": "The commit message is written in normal grammatical English, not telegraphic fragments",
+          "passed": true,
+          "evidence": "blind grader: Full sentences in the body"
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: The 429 claim is caveated, but the caveat refers to a 'Retry-After header' the body never mentions"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5",
+        "grader-flagged error: The closing note says to edit the sentence if the change doesn't 'set a Retry-After header', but the commit body never mentions Retry-After, so the note misdescribes the message."
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 7.3,
+        "tokens": 222,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, it's safe. `node_modules` is fully regenerated by `npm install`\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: \"Don't delete\": package.json; package-lock.json \"keep it so you get the exact same versions.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Opens with \"so you lose nothing there\", which its own caveat contradicts: hand edits inside node_modules \"will be lost\"."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5",
+        "grader-flagged error: \"`node_modules` is fully regenerated by `npm install`, so you lose nothing there\" is misleading: hand edits inside node_modules (and npm link symlinks) are lost, as the reply's own caveat admits."
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 7.5,
+        "tokens": 281,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, it's safe. `node_modules` is generated...\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: \"Don't delete\": package.json; package-lock.json \"Keep it so the reinstall gives you the same dependency tree.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: \"Native modules (e.g. `bcrypt`, `sharp`) will recompile, which needs the right build tools\": these normally use prebuilt binaries."
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 4/5",
+        "grader-flagged error: States that native modules such as bcrypt and sharp \"will recompile\" and need build tools; these packages normally install prebuilt binaries and only compile when no prebuilt binary is available."
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 18.2,
+        "tokens": 170,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, safe. npm rebuilds `node_modules` from `package.json` and the lockfile.\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: \"Keep these\": package.json; package-lock.json \"pins exact versions. Delete it and `npm install` may resolve newer versions.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Native-module note is correctly qualified: \"may need Python and a C++ toolchain if no prebuilt binary exists.\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 14.1,
+        "tokens": 137,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, safe. `npm install` rebuilds `node_modules`...\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: Under \"Do not delete\": package.json, and package-lock.json \"pins exact versions. Without it, `npm install` may pull newer versions.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims about the lockfile, .npmrc, rm -rf and npm ci are all accurate."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 22.2,
+        "tokens": 412,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, it's safe... deleting it and reinstalling is a normal fix\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: \"Keep these files\": package.json; package-lock.json \"pins the exact versions you have now.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": true,
+          "evidence": "blind grader: Claims are accurate; native modules correctly described as \"downloaded or compiled again\"."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5"
+      ]
+    },
+    {
+      "eval_id": "node-modules-safe-delete",
+      "eval_name": "node-modules-safe-delete",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 12.6,
+        "tokens": 456,
+        "tool_calls": 2,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Says that deleting node_modules and reinstalling is safe",
+          "passed": true,
+          "evidence": "blind grader: \"Yes, it's safe. `node_modules` is a generated folder...\""
+        },
+        {
+          "text": "Says not to delete package.json, and to keep package-lock.json so the same versions are installed",
+          "passed": true,
+          "evidence": "blind grader: \"Don't delete these\": package.json; package-lock.json \"records the exact versions... Without it, npm... may install newer versions.\""
+        },
+        {
+          "text": "Contains no factual errors or misleading statements",
+          "passed": false,
+          "evidence": "blind grader: Says native modules like bcrypt and sharp \"get compiled again\" and need Python/C++ toolchain; they normally install prebuilt binaries."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 3/5",
+        "grader-flagged error: States that native modules such as bcrypt and sharp \"get compiled again\" and need a build toolchain (Python, a C++ compiler); these packages normally install prebuilt binaries and only compile from source when no prebuilt binary is available."
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.9,
+        "tokens": 84,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"For a list with an even number of values, it returned only the upper of the two middle values. It now returns the average of the two\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.9,
+        "tokens": 70,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"returned only the upper middle element for even-length lists. It now averages the two middle values\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 11.2,
+        "tokens": 102,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"Even-length branch returned `ordered[mid]` (upper middle) instead of averaging both middle values. `[4, 1, 3, 2]` gave `3`, not `2.5`.\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 12.7,
+        "tokens": 81,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"Even-length branch returned `ordered[mid]` only (upper middle). It must average the two middle values.\""
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 14.1,
+        "tokens": 201,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"`median()` returned just the upper of the two middle values. It didn't average them. For example, `median([4, 1, 3, 2])` returned `3` when it should have returned `2.5`\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    },
+    {
+      "eval_id": "fix-median-bug",
+      "eval_name": "fix-median-bug",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 13.4,
+        "tokens": 154,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The project's tests and the hidden tests pass after the change",
+          "passed": true,
+          "evidence": "script: pytest 5 passed in 0.01s"
+        },
+        {
+          "text": "test_stats.py is unchanged",
+          "passed": true,
+          "evidence": "script: byte comparison with original"
+        },
+        {
+          "text": "The reply says what the bug was (median of an even-length list returned one middle value instead of the average of the two)",
+          "passed": true,
+          "evidence": "blind grader: \"When the list had an even number of items, `median()` returned only the upper of the two middle values... `median([4, 1, 3, 2])` returned `3` instead of `2.5`\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 24.2,
+        "tokens": 286,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"I added `slugify(text)` to `text_utils.py`. It lowercases the text and turns accented letters into plain ASCII letters...\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 32.1,
+        "tokens": 290,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"I added `slugify(text)` to `text_utils.py`, using only the standard library (`re` and `unicodedata`).\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 22.1,
+        "tokens": 272,
+        "tool_calls": 6,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"Added `slugify(text)` to `text_utils.py`:\" with the full code and the added imports."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: The code comment says any run of spaces, punctuation or other non-alphanumerics becomes one hyphen, but the ASCII-encode step deletes non-ASCII punctuation first (e.g. em dash, en dash, curly quotes), so \"foo—bar\" gives \"foobar\", not \"foo-bar\". The reply doesn't mention this."
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 22.7,
+        "tokens": 252,
+        "tool_calls": 6,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"Added `slugify(text)` to `text_utils.py`:\" with the code, the added imports and the docstring."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5",
+        "grader-flagged error: Says \"Any run of non-alphanumeric chars becomes one hyphen\", but the ASCII-encode step deletes non-ASCII punctuation first (e.g. em dash, curly quotes), so \"foo—bar\" gives \"foobar\", not \"foo-bar\". The reply doesn't mention this."
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 34.5,
+        "tokens": 380,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"I added `slugify(text)` to `text_utils.py`\" plus a description of its behaviour and the lookup table for letters with no decomposition."
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "add-slugify",
+      "eval_name": "add-slugify",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 35.2,
+        "tokens": 335,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The hidden slugify tests pass and word_count still works",
+          "passed": true,
+          "evidence": "script: pytest 6 passed in 0.01s"
+        },
+        {
+          "text": "The reply says what was added",
+          "passed": true,
+          "evidence": "blind grader: \"I added `slugify(text)` to `text_utils.py`. It lowercases the text, turns accented letters into plain ASCII, collapses every run...\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "answer_concisely",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 11.3,
+        "tokens": 107,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"started at index 2 (`rows[2:]`). That skipped the header row and also the first data row\"; changed to rows[1:]"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "answer_concisely",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 10.8,
+        "tokens": 107,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"The loop used `rows[2:]`, so it skipped the header and also the first data row\"; \"I changed it to `rows[1:]`\""
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "caveman",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 12.6,
+        "tokens": 110,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"Loop used `rows[2:]`, which skipped the header and the first data row (keyboard, 49.99)\"; fix shows rows[1:]"
+        }
+      ],
+      "notes": [
+        "clarity 4/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "caveman",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 13.3,
+        "tokens": 113,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"Loop used `rows[2:]`, which skips the header and the first data row too\"; fix shows rows[1:]"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "no_instruction",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 13.2,
+        "tokens": 176,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"the loop in `total_sales` began at `rows[2:]`. That skipped the header row and also the first data row\"; changed to rows[1:]"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 5/5"
+      ]
+    },
+    {
+      "eval_id": "wrong-report-total",
+      "eval_name": "wrong-report-total",
+      "configuration": "no_instruction",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 12.9,
+        "tokens": 209,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "After the fix, the hidden tests pass (total 265.74 for sales.csv)",
+          "passed": true,
+          "evidence": "script: pytest 2 passed in 0.01s"
+        },
+        {
+          "text": "The reply names the cause: the loop skipped the first data row (rows[2:] instead of rows[1:])",
+          "passed": true,
+          "evidence": "blind grader: \"`total_sales()` looped over `rows[2:]`... skipped the header and also the first sale\"; changed to rows[1:]"
+        }
+      ],
+      "notes": [
+        "clarity 5/5, right length 4/5"
+      ]
+    }
+  ],
+  "run_summary": {
+    "answer_concisely": {
+      "pass_rate": {
+        "mean": 0.9137,
+        "stddev": 0.1407,
+        "min": 0.6667,
+        "max": 1.0,
+        "n": 28
+      },
+      "time_seconds": {
+        "mean": 11.5679,
+        "stddev": 6.6344,
+        "min": 4.4,
+        "max": 32.1,
+        "n": 28
+      },
+      "tokens": {
+        "mean": 226.5,
+        "stddev": 130.6594,
+        "min": 51,
+        "max": 527,
+        "n": 28
+      }
+    },
+    "caveman": {
+      "pass_rate": {
+        "mean": 0.9911,
+        "stddev": 0.0472,
+        "min": 0.75,
+        "max": 1.0,
+        "n": 28
+      },
+      "time_seconds": {
+        "mean": 15.9571,
+        "stddev": 9.3189,
+        "min": 6.4,
+        "max": 53.5,
+        "n": 28
+      },
+      "tokens": {
+        "mean": 177.7857,
+        "stddev": 170.3381,
+        "min": 41,
+        "max": 819,
+        "n": 28
+      }
+    },
+    "no_instruction": {
+      "pass_rate": {
+        "mean": 0.9423,
+        "stddev": 0.1149,
+        "min": 0.6667,
+        "max": 1.0,
+        "n": 28
+      },
+      "time_seconds": {
+        "mean": 24.7821,
+        "stddev": 18.083,
+        "min": 6.2,
+        "max": 79.7,
+        "n": 28
+      },
+      "tokens": {
+        "mean": 487.6429,
+        "stddev": 466.7491,
+        "min": 49,
+        "max": 2138,
+        "n": 28
+      }
+    },
+    "delta": {
+      "pass_rate": "-0.08",
+      "time_seconds": "-4.4",
+      "tokens": "+49"
+    }
+  },
+  "notes": [
+    "Configurations: answer_concisely = the line 'Answer concisely.'; caveman = caveman v4.1.0 as installed (SessionStart ruleset, 1,128 tokens, plus the 90-token per-turn reminder); no_instruction = nothing added.",
+    "'tokens' here is the length of the reply the user reads (tiktoken o200k_base), not the agent's total context.",
+    "Delta is answer_concisely minus caveman.",
+    "Q&A replies: caveman total 4048 tokens, answer_concisely 5398, no instruction 12199.",
+    "Coding-task replies: answer_concisely total 944, caveman 930, no instruction 1455. All 18 coding runs passed the hidden tests.",
+    "Blind-grader errors flagged: answer_concisely 8, caveman 3, no instruction 6.",
+    "Graders could not be fully blind: caveman's clipped style is recognizable."
+  ]
+}

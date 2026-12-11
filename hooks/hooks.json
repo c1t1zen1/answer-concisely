@@ -1,0 +1,25 @@
+{
+  "description": "Answer Concisely: the session rule at session start, a short reminder with each prompt.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Answer concisely. Answer only what was asked, including the cause and fix or next step it calls for: no unrequested background, side cases, examples or follow-up offers. Keep any warning or safer option the user needs, and give full detail when asked. Leave out anything you aren't sure is true.\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Answer concisely.\""
+          }
+        ]
+      }
+    ]
+  }
+}

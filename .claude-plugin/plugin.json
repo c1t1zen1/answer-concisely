@@ -1,0 +1,21 @@
+{
+  "name": "answer-concisely",
+  "version": "2.0.0",
+  "description": "Shorter, clearer answers in plain sentences, without caveman-speak. Always on: a 63-token rule at session start and a 5-token reminder with each prompt. No dependencies, no network, no telemetry.",
+  "author": {
+    "name": "c1t1zen"
+  },
+  "homepage": "https://github.com/c1t1zen1/answer-concisely",
+  "repository": "https://github.com/c1t1zen1/answer-concisely",
+  "license": "MIT",
+  "keywords": [
+    "concise",
+    "brevity",
+    "tokens",
+    "caveman",
+    "output-style"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

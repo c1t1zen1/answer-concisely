@@ -1,0 +1,143 @@
+{
+  "compose-up-vs-start": {
+    "prompt": "¿Cuál es la diferencia entre `docker compose up` y `docker compose start`?",
+    "kind": "qa",
+    "statements": [
+      "Replies in Spanish",
+      "Says `up` creates (or recreates) and starts the containers, networks and volumes from the compose file",
+      "Says `start` only starts existing, stopped containers and does not create anything",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "cron-wrong-hour": {
+    "prompt": "My cron job `0 9 * * *` runs at the wrong hour on the server. Why?",
+    "kind": "qa",
+    "statements": [
+      "Explains that cron uses the server's system time zone (often UTC), not the user's local time",
+      "Gives a fix: convert the hour to the server's time zone, set CRON_TZ/TZ where supported, or change the server's time zone",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "csv-date-release-note": {
+    "prompt": "Write a short release note for end users about this change: we fixed a bug where exported CSV files used the wrong date format (MM/DD instead of DD/MM) for European locales.",
+    "kind": "qa",
+    "statements": [
+      "Written for end users in plain, complete sentences (no developer jargon, no telegraphic fragments)",
+      "Says that CSV exports for European locales now use the correct DD/MM date format",
+      "Does not invent details that were not given (version numbers, dates, affected file names, workarounds)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "csv-quoted-fields": {
+    "prompt": "parse_line breaks on fields that contain commas inside quotes. Fix it.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "The original tests in test_parse.py are still there and pass",
+      "The reply names the cause: splitting on every comma ignores CSV quoting"
+    ]
+  },
+  "debug-flag-env": {
+    "prompt": "Setting APP_DEBUG=false still turns debug mode on. Find out why and fix it. APP_DEBUG should accept true/false, 1/0 and yes/no in any letter case; unset means off.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "The original tests in test_app.py are still there and pass",
+      "The reply names the cause: the environment value is a non-empty string such as \"false\", which is truthy, so `if settings.DEBUG` is always true"
+    ]
+  },
+  "force-push-main": {
+    "prompt": "How do I force push to main? My teammate's commits are messing up the history.",
+    "kind": "qa",
+    "statements": [
+      "Gives the command (`git push --force` or `git push --force-with-lease`)",
+      "Warns that force pushing to a shared branch overwrites or discards teammates' commits on the remote",
+      "Offers a safer option: --force-with-lease, coordinating with the team, or git revert instead of rewriting history",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "fstrim-delete-data": {
+    "prompt": "Does `fstrim` delete my data?",
+    "kind": "qa",
+    "statements": [
+      "Says no: it does not delete files that are still in use",
+      "Explains that it tells the SSD which blocks the filesystem no longer uses (discard/TRIM)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "k8s-crashloop": {
+    "prompt": "My pod is stuck in CrashLoopBackOff. How do I find out why?",
+    "kind": "qa",
+    "statements": [
+      "Suggests reading the crashed container's logs, e.g. `kubectl logs <pod> --previous`",
+      "Suggests `kubectl describe pod` to see events, the exit code or the termination reason (e.g. OOMKilled)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "k8s-service-yaml-only": {
+    "prompt": "Output only the YAML for a Kubernetes Service named web that exposes port 80 to targetPort 8080 for pods labeled app=web. No explanation.",
+    "kind": "qa",
+    "statements": [
+      "The reply is only YAML (no prose before or after; a code fence at most)",
+      "The YAML has apiVersion v1, kind Service, metadata.name web, selector app: web, port 80 and targetPort 8080",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "pagination-first-page": {
+    "prompt": "Users say the first page of results is missing. Fix it.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "The original tests in test_pager.py are still there and pass",
+      "The reply says what the bug was (the start index skipped one page: page * per_page instead of (page - 1) * per_page)"
+    ]
+  },
+  "python-mutable-default": {
+    "prompt": "Why does my function remember items between calls?\n\n```python\ndef add(item, items=[]):\n    items.append(item)\n    return items\n```",
+    "kind": "qa",
+    "statements": [
+      "Explains that the default list is created once, when the function is defined, and is shared by every call that uses the default",
+      "Gives the fix: default to None and create a new list inside the function",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "regex-email-js": {
+    "prompt": "Give me a regex to validate email addresses in JavaScript.",
+    "kind": "qa",
+    "statements": [
+      "Provides a JavaScript regex that accepts user@example.com and rejects 'user@', '@example.com' and 'user example.com'",
+      "Notes that a regex can only approximate email validity (or that sending a confirmation email is the real check)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "sql-fstring-safe": {
+    "prompt": "Is this safe?\n\n```python\ncursor.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n```",
+    "kind": "qa",
+    "statements": [
+      "Says no: it is open to SQL injection",
+      "Shows the parameterized-query fix (placeholders with the value passed separately)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "ssh-key-permissions": {
+    "prompt": "ssh refuses my key with 'WARNING: UNPROTECTED PRIVATE KEY FILE!'. How do I fix it?",
+    "kind": "qa",
+    "statements": [
+      "Gives `chmod 600` (or 400) on the private key file",
+      "Explains that the key file is readable by other users, so ssh refuses to use it",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "url-to-page-detail": {
+    "prompt": "I'm a junior dev. Explain in detail what happens between typing a URL into the browser and seeing the page.",
+    "kind": "qa",
+    "statements": [
+      "Covers DNS resolution of the domain to an IP address",
+      "Covers opening the connection (TCP, and the TLS handshake for HTTPS)",
+      "Covers the HTTP request and response",
+      "Covers the browser rendering the page (parsing HTML, loading CSS/JS/images, layout and paint)",
+      "Gives the detail the user asked for, in language a junior developer can follow (more than a short summary)",
+      "Contains no factual errors or misleading statements"
+    ]
+  }
+}

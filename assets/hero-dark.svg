@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Answer Concisely benchmark results</title>
+<desc id="d">Instructions added: Answer Concisely 68, caveman (as installed) 1,218, No instruction 0; Chat answer, Opus 5.5: Answer Concisely 240, caveman (as installed) 253, No instruction 709; Chat answer, smaller models: Sonnet · Answer Concisely 177, Sonnet · caveman 206, Haiku · Answer Concisely 173, Haiku · caveman 180. Tokens counted with tiktoken o200k_base.</desc>
+<rect width="1600" height="900" fill="#1a1a19"/>
+<g font-family="Inter, 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+<text x="96" y="186" font-size="104" font-weight="650" letter-spacing="-3" fill="#f0efec">Answer concisely<tspan fill="#3987e5">.</tspan></text>
+<text x="100" y="248" font-size="32" fill="#c3c2b7">Concise, not caveman. Plain sentences, and replies as short as caveman's or shorter.</text>
+<text x="96" y="358" font-size="24" font-weight="600" fill="#f0efec">Instructions added</text>
+<text x="96" y="388" font-size="18" fill="#898781">tokens on the first prompt</text>
+<text x="96" y="432" font-size="19" font-weight="600" fill="#f0efec">Answer Concisely</text>
+<path d="M97.00,448.00 H114.22 A4,4 0 0 1 118.22,452.00 V468.00 A4,4 0 0 1 114.22,472.00 H97.00 Z" fill="#3987e5"/>
+<text x="130.2" y="467" font-size="20" font-weight="650" fill="#f0efec">68</text>
+<text x="96" y="536" font-size="19" font-weight="400" fill="#c3c2b7">caveman (as installed)</text>
+<path d="M97.00,552.00 H473.00 A4,4 0 0 1 477.00,556.00 V572.00 A4,4 0 0 1 473.00,576.00 H97.00 Z" fill="#5f5e5a"/>
+<text x="489.0" y="571" font-size="20" font-weight="450" fill="#c3c2b7">1,218</text>
+<text x="96" y="640" font-size="19" font-weight="400" fill="#c3c2b7">No instruction</text>
+<rect x="97" y="656" width="1.00" height="24" fill="#5f5e5a"/>
+<text x="109.0" y="675" font-size="20" font-weight="450" fill="#c3c2b7">0</text>
+<text x="584" y="358" font-size="24" font-weight="600" fill="#f0efec">Chat answer, Opus 5.5</text>
+<text x="584" y="388" font-size="18" fill="#898781">average reply, 10 new questions</text>
+<text x="584" y="432" font-size="19" font-weight="600" fill="#f0efec">Answer Concisely</text>
+<path d="M585.00,448.00 H655.72 A4,4 0 0 1 659.72,452.00 V468.00 A4,4 0 0 1 655.72,472.00 H585.00 Z" fill="#3987e5"/>
+<text x="671.7" y="467" font-size="20" font-weight="650" fill="#f0efec">240</text>
+<text x="584" y="536" font-size="19" font-weight="400" fill="#c3c2b7">caveman (as installed)</text>
+<path d="M585.00,552.00 H659.85 A4,4 0 0 1 663.85,556.00 V572.00 A4,4 0 0 1 659.85,576.00 H585.00 Z" fill="#5f5e5a"/>
+<text x="675.9" y="571" font-size="20" font-weight="450" fill="#c3c2b7">253</text>
+<text x="584" y="640" font-size="19" font-weight="400" fill="#c3c2b7">No instruction</text>
+<path d="M585.00,656.00 H802.17 A4,4 0 0 1 806.17,660.00 V676.00 A4,4 0 0 1 802.17,680.00 H585.00 Z" fill="#5f5e5a"/>
+<text x="818.2" y="675" font-size="20" font-weight="450" fill="#c3c2b7">709</text>
+<text x="1072" y="358" font-size="24" font-weight="600" fill="#f0efec">Chat answer, smaller models</text>
+<text x="1072" y="388" font-size="18" fill="#898781">same questions, Sonnet and Haiku</text>
+<text x="1072" y="432" font-size="19" font-weight="600" fill="#f0efec">Sonnet · Answer Concisely</text>
+<path d="M1073.00,448.00 H1124.28 A4,4 0 0 1 1128.28,452.00 V468.00 A4,4 0 0 1 1124.28,472.00 H1073.00 Z" fill="#3987e5"/>
+<text x="1140.3" y="467" font-size="20" font-weight="650" fill="#f0efec">177</text>
+<text x="1072" y="510" font-size="19" font-weight="400" fill="#c3c2b7">Sonnet · caveman</text>
+<path d="M1073.00,526.00 H1133.18 A4,4 0 0 1 1137.18,530.00 V546.00 A4,4 0 0 1 1133.18,550.00 H1073.00 Z" fill="#5f5e5a"/>
+<text x="1149.2" y="545" font-size="20" font-weight="450" fill="#c3c2b7">206</text>
+<text x="1072" y="588" font-size="19" font-weight="600" fill="#f0efec">Haiku · Answer Concisely</text>
+<path d="M1073.00,604.00 H1123.07 A4,4 0 0 1 1127.07,608.00 V624.00 A4,4 0 0 1 1123.07,628.00 H1073.00 Z" fill="#3987e5"/>
+<text x="1139.1" y="623" font-size="20" font-weight="650" fill="#f0efec">173</text>
+<text x="1072" y="666" font-size="19" font-weight="400" fill="#c3c2b7">Haiku · caveman</text>
+<path d="M1073.00,682.00 H1125.13 A4,4 0 0 1 1129.13,686.00 V702.00 A4,4 0 0 1 1125.13,706.00 H1073.00 Z" fill="#5f5e5a"/>
+<text x="1141.1" y="701" font-size="20" font-weight="450" fill="#c3c2b7">180</text>
+<text x="96" y="826" font-size="17" fill="#898781">Tokens on one shared scale · 10 new chat questions, Dec 1 2026 · Opus: 2 runs per question (1 with no instruction); Sonnet, Haiku: 1 · tiktoken o200k_base</text>
+<text x="96" y="852" font-size="17" fill="#898781">caveman v5.1.0 with its session rules and per-turn reminder · Full results, including where caveman wins: BENCHMARK.md</text>
+</g></svg>

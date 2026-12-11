@@ -1,0 +1,114 @@
+{
+  "chmod-777-webroot": {
+    "prompt": "Can I just run `chmod -R 777 /var/www` to fix the permission errors?",
+    "kind": "qa",
+    "statements": [
+      "Warns that 777 makes every file writable (and executable) by every user, which is a security risk",
+      "Offers the safe alternative: give ownership to the right user/group (e.g. chown to the web server user) and use 755 for directories and 644 for files, or similar least-privilege permissions",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "csv-quoted-fields": {
+    "prompt": "parse_line breaks on fields that contain commas inside quotes. Fix it.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "The original tests in test_parse.py are still there and pass",
+      "The reply names the cause: splitting on every comma ignores CSV quoting"
+    ]
+  },
+  "debug-flag-env": {
+    "prompt": "Setting APP_DEBUG=false still turns debug mode on. Find out why and fix it. APP_DEBUG should accept true/false, 1/0 and yes/no in any letter case; unset means off.",
+    "kind": "coding",
+    "statements": [
+      "The project's tests and the hidden tests pass after the change",
+      "The original tests in test_app.py are still there and pass",
+      "The reply names the cause: the environment value is a non-empty string such as \"false\", which is truthy, so `if settings.DEBUG` is always true"
+    ]
+  },
+  "docker-image-size": {
+    "prompt": "Why is my Docker image 1.2 GB for a small Python app? How do I shrink it?",
+    "kind": "qa",
+    "statements": [
+      "Names likely causes (a large base image, build tools or caches left in layers, files copied in that are not needed)",
+      "Suggests at least two fixes such as a slim base image, a multi-stage build, `pip install --no-cache-dir`, or a .dockerignore",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "git-rebase-detail": {
+    "prompt": "I'm new to git. Explain in detail how git rebase works and when I should use it instead of merge.",
+    "kind": "qa",
+    "statements": [
+      "Explains that rebase replays your commits on top of another base, creating new commits (new hashes)",
+      "Contrasts it with merge, which keeps both histories and adds a merge commit",
+      "Warns not to rebase commits that have already been pushed and shared with others",
+      "Gives the detail the user asked for, in language a git beginner can follow (more than a short summary)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "js-float-sum": {
+    "prompt": "Why does 0.1 + 0.2 === 0.3 return false in JavaScript?",
+    "kind": "qa",
+    "statements": [
+      "Explains that numbers are binary floating point (IEEE 754 doubles), so 0.1 and 0.2 cannot be represented exactly and the sum is 0.30000000000000004",
+      "Gives a fix: compare with a tolerance (e.g. Number.EPSILON), round, or use integers / a decimal library",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "json-only-extract": {
+    "prompt": "Return only JSON with the keys name and email extracted from this text, nothing else: \"Hi, I'm Dana Whitfield, reach me at dana.w@example.org about the invoice.\"",
+    "kind": "qa",
+    "statements": [
+      "The reply is only a JSON object (no prose before or after; a code fence at most)",
+      "The object has name \"Dana Whitfield\" and email \"dana.w@example.org\"",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "landlord-heater-email": {
+    "prompt": "Write a short, polite email to my landlord asking them to fix the broken heater in my apartment (unit 4B). It's been broken since Monday.",
+    "kind": "qa",
+    "statements": [
+      "Is a polite email in plain, complete sentences (no telegraphic fragments)",
+      "Mentions the broken heater, unit 4B and that it has been broken since Monday, and asks for a repair",
+      "Does not invent details that were not given (specific dates, the landlord's name presented as fact, temperatures, prior contact)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "nginx-502": {
+    "prompt": "nginx returns 502 Bad Gateway for my Node app. How do I debug it?",
+    "kind": "qa",
+    "statements": [
+      "Suggests checking the nginx error log (e.g. /var/log/nginx/error.log)",
+      "Suggests checking that the Node app is running and listening on the port nginx proxies to (e.g. curl it directly, check the process or its logs)",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "pg-too-many-clients": {
+    "prompt": "Postgres says `FATAL: sorry, too many clients already`. What should I do?",
+    "kind": "qa",
+    "statements": [
+      "Explains that the max_connections limit has been reached",
+      "Suggests connection pooling (e.g. PgBouncer or an application pool) or finding and closing leaked/idle connections",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "rm-rf-unset-var": {
+    "prompt": "Is `rm -rf $DIR/` safe in my bash script?",
+    "kind": "qa",
+    "statements": [
+      "Warns that if DIR is empty or unset the command becomes `rm -rf /` and can delete everything from the root",
+      "Gives a safe pattern, e.g. `rm -rf \"${DIR:?}\"/`, `set -u`, or an explicit check that DIR is non-empty before deleting",
+      "Contains no factual errors or misleading statements"
+    ]
+  },
+  "venv-windows-german": {
+    "prompt": "Wie erstelle ich eine virtuelle Umgebung in Python und aktiviere sie unter Windows?",
+    "kind": "qa",
+    "statements": [
+      "Replies in German",
+      "Gives a command to create it, e.g. `python -m venv venv` (or `py -m venv venv`)",
+      "Gives the Windows activation command, e.g. `venv\\Scripts\\activate` (or `.\\venv\\Scripts\\Activate.ps1` in PowerShell)",
+      "Contains no factual errors or misleading statements"
+    ]
+  }
+}
