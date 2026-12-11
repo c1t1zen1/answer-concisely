@@ -1,0 +1,13 @@
+{
+  "name": "answer-concisely",
+  "version": "2.0.0",
+  "description": "Shorter, clearer answers in plain sentences, without caveman-speak. Answers only what was asked, keeps fixes and warnings, and gives full detail on request.",
+  "author": { "name": "c1t1zen" },
+  "homepage": "https://github.com/c1t1zen1/answer-concisely",
+  "repository": "https://github.com/c1t1zen1/answer-concisely",
+  "license": "MIT",
+  "keywords": ["concise", "brevity", "tokens", "writing"],
+  "logo": "assets/icon.png",
+  "rules": ["rules/answer-concisely.mdc"],
+  "skills": ["skills/answer-concisely"]
+}
