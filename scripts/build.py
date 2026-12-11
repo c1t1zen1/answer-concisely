@@ -64,6 +64,8 @@ COPIES = {"plugins/answer-concisely/.claude-plugin/icon.png": "assets/icon.png"}
 
 def openai_manifest():
     m = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+    m.pop("network", None)  # a Claude Code field the OpenAI directory doesn't know
+    m["keywords"] = ["concise", "brevity", "tokens", "writing"]
     m["description"] = (
         "Shorter, clearer answers in plain sentences, without caveman-speak. Ask for concise answers or "
         "invoke the skill, and replies stay short for the rest of the chat: the cause and the fix, any "
