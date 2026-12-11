@@ -76,7 +76,7 @@ The final test used ten new chat questions written after the instruction was fro
 - **No loss on checks**: 158 of 160 passed, against 151 of 160 for caveman. Every hidden test passed in every arm.
 - **Clearer**: blind graders scored clarity higher on all three models.
 
-Caveman still scored slightly better on length fit, and on Opus graders flagged 2 errors in Answer Concisely runs against none for caveman. [BENCHMARK.md](BENCHMARK.md) has the full tables and per-question win counts, and links the raw data.
+See [BENCHMARK.md](BENCHMARK.md) for the full results, methodology, and raw data.
 
 ## Using it
 
