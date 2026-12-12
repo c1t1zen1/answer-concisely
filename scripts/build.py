@@ -5,7 +5,7 @@ usage:
   python3 scripts/build.py --check  exit 1 if any generated file is out of date (for CI)
 
 Sources:
-  src/instruction.txt  the session rule (what the benchmark tested as Answer Concisely v2.0)
+  src/instruction.txt  the current session rule (see BENCHMARK.md for the tested v2.0 wording)
   src/reminder.txt     the per-prompt reminder ("Answer concisely.")
 
 plugins/answer-concisely/ is the version for the Claude plugin directory, which accepts no hooks,
@@ -59,6 +59,7 @@ FILES = {
 
 
 FILES["plugins/answer-concisely/skills/answer-concisely/SKILL.md"] = FILES["skills/answer-concisely/SKILL.md"]
+FILES["SKILL.md"] = FILES["skills/answer-concisely/SKILL.md"]
 COPIES = {"plugins/answer-concisely/.claude-plugin/icon.png": "assets/icon.png"}
 
 

@@ -5,4 +5,4 @@ description: Shorter, clearer answers in plain sentences, without caveman-speak.
 
 Follow this in every reply for the rest of the conversation, until the user asks for something different:
 
-Answer concisely. Answer only what was asked, including the cause and fix or next step it calls for: no unrequested background, side cases, examples or follow-up offers. Keep any warning or safer option the user needs, and give full detail when asked. Leave out anything you aren't sure is true.
+Answer concisely. Answer only what was asked, with the cause and fix or next step as needed. Skip unrequested background, side cases, examples and follow-up offers. Keep needed warnings and safer options. Give full detail when asked. Don't guess. State uncertainty that matters.

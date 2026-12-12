@@ -2,19 +2,19 @@
 
 Shorter, clearer answers in plain sentences. Concise, not caveman.
 
-![Benchmark: Answer Concisely adds 68 instruction tokens on the first prompt, against caveman's 1,218. Average Opus chat answer: 240 tokens, against 253 for caveman and 709 with no instruction. On Sonnet: 177 against 206. On Haiku: 173 against 180.](assets/hero-light.png)
+![Benchmark (original v2.0 rule): Answer Concisely adds 68 instruction tokens on the first prompt, against caveman's 1,218. Average Opus chat answer: 240 tokens, against 253 for caveman and 709 with no instruction. On Sonnet: 177 against 206. On Haiku: 173 against 180.](assets/hero-light.png)
 
 ## The whole instruction
 
 This is everything the plugin adds. At session start:
 
-> Answer concisely. Answer only what was asked, including the cause and fix or next step it calls for: no unrequested background, side cases, examples or follow-up offers. Keep any warning or safer option the user needs, and give full detail when asked. Leave out anything you aren't sure is true.
+> Answer concisely. Answer only what was asked, with the cause and fix or next step as needed. Skip unrequested background, side cases, examples and follow-up offers. Keep needed warnings and safer options. Give full detail when asked. Don't guess. State uncertainty that matters.
 
 And with each prompt:
 
 > Answer concisely.
 
-That is 63 tokens once and 5 per prompt. Caveman adds 1,128 once and 90 per prompt.
+That is 57 tokens once and 5 per prompt (62 on the first prompt), measured with `o200k_base`. Caveman adds 1,128 once and 90 per prompt.
 
 ## What it looks like
 
@@ -69,7 +69,7 @@ These hosts get the session rule without the per-prompt reminder. On the 12 deve
 
 ## Results
 
-The final test used ten new chat questions written after the instruction was frozen, plus two coding tasks reused from earlier rounds, and graders who saw the replies unlabeled. In short:
+The published benchmark tested the original v2.0 rule, not the revised wording above. The final test used ten new chat questions written after the instruction was frozen, plus two coding tasks reused from earlier rounds, and graders who saw the replies unlabeled. In short:
 
 - **As short as caveman or shorter**, on average, on Opus 5.5, Sonnet and Haiku: 5%, 14% and 4% shorter on chat answers, and 23%, 14% and 11% on coding replies (two tasks). The Opus and Haiku margins are small, and no per-question split is statistically significant.
 - **Two-thirds shorter than no instruction**: 240 against 709 tokens per Opus chat answer.
